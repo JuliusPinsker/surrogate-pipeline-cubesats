@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Simulation outputs (generated at runtime, persisted via volume mount)
+data/sim_output/
+data/sim_outputs/
+data/pipeline_test_output/
+data/coverage_dataset*.csv
+
+# OS
+.DS_Store
+Thumbs.db
