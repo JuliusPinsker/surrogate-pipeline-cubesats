@@ -1,1 +1,0 @@
-"""Regional coverage pipeline package."""

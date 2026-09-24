@@ -1,0 +1,10 @@
+constellation,operator,country,orbit_regime,mission_purpose,design_altitude_km,design_inclination_deg,planes,sats_per_plane,walker_designation,frequency_user,alt_band_km,inc_band_deg,source
+Iridium NEXT,Iridium Communications Inc.,USA,LEO,Communications (mobile satellite service),780,86.4,6,11,Walker-Star 86.4:66/6/2,L-band (1616-1626.5 MHz),"(740, 820)","(85.0, 88.0)",eoPortal Iridium NEXT mission page
+Starlink Shell 1,SpaceX,USA,LEO,Communications (broadband internet),550,53.0,72,22,Walker-Delta 53:1584/72 (Shell 1),Ku-band,"(460, 580)","(52.0, 54.0)",FCC Order 21-48 (April 2021)
+OneWeb,Eutelsat OneWeb (Eutelsat Group),France (Eutelsat Group HQ),LEO,Communications (broadband internet),1200,87.9,12,54,Walker-Star 87.9:648/12,Ku-band (10.7-12.7 GHz),"(1150, 1250)","(86.0, 89.0)",eoPortal OneWeb mission page + APNIC 2025
+Globalstar,Globalstar Inc.,USA,LEO,"Communications (voice/data, emergency SOS)",1414,52.0,8,6,Walker-Delta 52:48/8/1,L-band / S-band (CDMA),"(1350, 1480)","(51.0, 53.0)",Microwave Journal 2022 + Gunter's Space Page
+GPS,US Space Force,USA,MEO,Navigation (GNSS),20200,55.0,6,5,"6 planes, 55 deg (non-uniform, ~31 active)","L-band (L1 1575.42, L2 1227.60, L5 1176.45 MHz)","(19500, 21000)","(53.0, 57.0)",GPS.gov + PSU GEOG862
+Galileo,EUSPA (European Union),European Union,MEO,Navigation (GNSS),23222,56.0,3,10,Walker 56:24/3/1,"E-band (E1 1575.42, E5 1191.795, E6 1278.75 MHz)","(22500, 24000)","(54.0, 58.0)",ESA Galileo + Navipedia
+GLONASS,Roscosmos,Russia,MEO,Navigation (GNSS),19100,64.8,3,8,"24/3, 64.8 deg","L-band (L1 ~1602, L2 ~1246 MHz)","(18500, 19700)","(63.0, 67.0)",Navipedia GLONASS + Wikipedia
+Planet,Planet Labs PBC,USA,LEO,Earth observation (optical imaging),500,97.4,0,0,Heterogeneous SSO (not Walker),X-band downlink (imaging payload),"(380, 650)","(96.0, 99.5)",Planet Labs (heterogeneous deployment; design values approximate)
+Spire,Spire Global,USA,LEO,"RF sensing (GNSS radio occultation, AIS, ADS-B)",500,85.0,0,0,Heterogeneous (not Walker),RF payload (GNSS-RO / AIS / ADS-B),"(380, 650)","(30.0, 100.0)",Spire Global (highly heterogeneous; design values approximate)
