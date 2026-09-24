@@ -27,7 +27,7 @@ over a 30-day window with a 2 min step.
 
 | file | what it does |
 |---|---|
-| `download_tles.py` | downloads TLEs for 9 real constellations from CelesTrak, keeps operational satellites |
+| `download_tles.py` | downloads TLEs for 9 real constellations from CelesTrak and keeps satellites inside an altitude/inclination band per constellation |
 | `build_real_benchmark.py` | labels them on the same grid, mask, window length and step as the synthetic data |
 | `evaluate_real_anchors.py` | tests the trained surrogate on the real constellations |
 
@@ -82,7 +82,8 @@ Download it from Zenodo: https://doi.org/10.5281/zenodo.22925380
 ## Notes
 
 - validation is always split by design, so no grid cell of one design is in both train and test
-- max gap = longest gap inside the 30-day window; a cell with no access in the window gets 43,200 min
+- gaps are uncovered runs inside the 30-day window, including runs touching its start or end;
+  max gap = the longest one, so a cell with no access in the window gets exactly 43,200 min
 - in a small sensitivity test (88 cells, 10 days, one design per group) the 2 min step changed coverage and max gap
   very little, but region-averaged mean gap for the rgt design fell from 50.9 to 39.8 min at 30 s (see `timestep_sensitivity.py`)
 - the four sampling groups are not four distinct geometries: `lfc` uses the same placement formula as `walker`
@@ -91,14 +92,14 @@ Download it from Zenodo: https://doi.org/10.5281/zenodo.22925380
 - no SGP4 propagation errors occurred for any of the 500 designs over the 30-day window (checked at 10 min steps)
 - fed identical satellites, `build_real_benchmark.py` and `generate_cells.py` agree within 0.01 pp coverage and give the same max gaps
 - the synthetic run starts 20 May 2026, the real one 25 May 2026 (close to the TLE epochs);
-  both use a 30-day window and 2 min step. synthetic designs have no real launch date, so the offset doesn't matter for them
+  both use a 30-day window and 2 min step. the effect of this 5-day offset was not tested
 - rerunning `build_real_benchmark.py` on `9_satellite.csv` reproduces `coverage_benchmark.csv` exactly
   (checked on 8 constellations over 60 cells; Starlink needs more memory than the test machine had)
 - the real window (25 May – 24 June 2026) starts before most LEO TLE epochs (26–28 May), so those are
   propagated a few days backward and ~27 days forward; SGP4 accuracy drops over such spans, so the labels
   are model estimates, not measured service
-- only Globalstar lies inside the training ranges (altitude, inclination, satellite count);
-  the other 8 real constellations are tests outside the sampled design space
+- only Globalstar falls within the training ranges of altitude, inclination and satellite count, and even
+  then its plane layout and phasing are not given to the model; treat all 9 as tests outside the sampled design space
 - `mean_latency_ms` is only the round-trip light time to the nearest visible satellite, not network latency,
   and the surrogate does not predict it
 - the "Starlink Shell 1" filter (52–54°) also picks up other shells near 53°, so it holds more satellites than shell 1 alone
