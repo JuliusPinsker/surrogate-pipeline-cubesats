@@ -36,7 +36,7 @@ REPRESENTATIONS = {"raw": RAW_FEATS, "derived": ENG_FEATS}
 XGB_FIXED = dict(n_estimators=400, learning_rate=0.05, min_child_weight=5, reg_lambda=5.0,
                  subsample=0.8, colsample_bytree=0.8, tree_method="hist",
                  random_state=SEED, n_jobs=-1)
-GRID = [dict(representation=r, max_depth=d) for r in ("raw", "derived") for d in (2, 3, 4, 6, 8, 10)]
+GRID = [dict(representation=r, max_depth=d) for r in ("raw", "derived") for d in (1, 2, 3, 4, 6, 8, 10)]
 
 
 def add_physical_features(df):
