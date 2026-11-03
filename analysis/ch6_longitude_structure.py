@@ -40,3 +40,7 @@ if path == DATA_CSV and oof.exists():
             r = np.corrcoef(dy[sel], dp[sel])[0, 1]
             r2 = 1 - ((dy[sel] - dp[sel]) ** 2).sum() / (dy[sel] ** 2).sum()
             print(f"  longitude pattern, {t:13s} {name:12s}: correlation {r:.3f}, R2 of the deviations {r2:.3f}")
+        if t == "coverage_pct":
+            sp, sl = g["p"].std(ddof=1), g[t].std(ddof=1)     # spread across the 51 points of a row
+            print(f"  standard deviation across a row (pp), predictions: mean {sp.mean():.3f}, max {sp.max():.3f}"
+                  f" | labels: mean {sl.mean():.3f}, max {sl.max():.3f}")

@@ -15,7 +15,8 @@ PARTS=(verify_physics timestep_sensitivity tuning tuning_summary accuracy gap_fo
        ch5_dataset_consistency ch5_regeneration_check ch5_closure_check ch5_sgp4_error_codes
        ch5_timestep_diagnostics ch6_oof_predictions ch6_error_distribution_stats
        ch6_classifier_by_group ch6_spatial_and_design_errors ch6_longitude_structure
-       ch6_permutation_grouped ch6_permutation_intermittent ch6_benchmark_details)
+       ch6_permutation_grouped ch6_permutation_intermittent ch6_benchmark_details
+       ch6_global_breakdown ch6_design_spread)
 
 command_of() {
     case $1 in

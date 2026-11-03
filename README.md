@@ -94,7 +94,7 @@ current TLEs, so it will give different satellites than the thesis used.
 
 `training_data2.csv` is larger than GitHub's 100 MB limit.
 Download it from Zenodo: <NEW DOI>
-(md5 `<NEW MD5>`), or regenerate it with `generate_cells.py`.
+(md5 `5f71768e61e06161380e3729b41d2bad`), or regenerate it with `generate_cells.py`.
 The dataset of the first draft, `training_data1.csv`, stays available at
 https://doi.org/10.5281/zenodo.22925380 (md5 `b822bcfb78b1295cbb6e153e13ffe4ec`).
 

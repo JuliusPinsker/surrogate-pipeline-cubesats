@@ -17,8 +17,9 @@ a.set_xlim(350, 1650)
 a.set_ylim(36, 104)
 din461(a, "x", "Altitude", "km", range(400, 1601, 200))
 din461(a, "y", "Inclination", "°", range(40, 101, 10))
-a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handletextpad=0.2, columnspacing=1.0)
-a.set_title("(a)", loc="left", fontweight="bold")
+a.legend(loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=3, handletextpad=0.1, columnspacing=0.6,
+         fontsize=8, borderaxespad=0.2)
+a.set_title("(a)", loc="left", fontweight="bold", pad=4)
 
 jitter = np.random.default_rng(1)                 # small vertical spread so points do not overlap
 order = ["walker", "lfc", "rgt", "molniya"]

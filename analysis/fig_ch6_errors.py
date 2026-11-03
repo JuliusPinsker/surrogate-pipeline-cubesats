@@ -26,12 +26,12 @@ def median_design(fam):
 # the design with the median error of the Walker group and of the RGT group, and the design with the largest error
 picks = [median_design("walker"), median_design("rgt"), d.pmae.idxmax()]
 fig, ax = plt.subplots(1, 3, figsize=(FULL, 6.5 * CM), sharey=True)
-for a, did, what in zip(ax, picks, ["median error, Walker", "median error, RGT", "largest error"]):
+for a, did, what in zip(ax, picks, ["Walker, median error", "RGT, median error", "Walker, largest error"]):
     r = d.loc[did]
     s = df[df.design_id == did].groupby("cell_lat_deg").agg(y=("coverage_pct", "mean"), p=("pc", "mean"))
     a.plot(s.index, s.y, color=LABELLED, lw=1.5, label="Labelled")
     a.plot(s.index, s.p, color=PREDICTED, lw=1.5, ls="--", label="Predicted")
-    a.set_title(f"{did}: {int(r['T'])} satellites,\n{int(r.P)} planes ({what})", loc="left")
+    a.set_title(f"{what}\n{int(r['T'])} satellites, {int(r.P)} planes", loc="left", fontsize=9)
     a.set_xlim(34, 74)
     a.set_ylim(0, 110)
     din461(a, "x", "Latitude", "°N", [35, 45, 55, 65, 72])
@@ -76,8 +76,8 @@ for a, t in zip(ax, TARGETS):
     hi = max(0.1, (s["mean"] + s["std"].fillna(0)).max() * 1.1)
     lo = min(0.0, (s["mean"] - s["std"].fillna(0)).min() * 1.1)
     a.set_xlim(lo, hi)
-    step = 10 ** np.floor(np.log10(hi / 3)) * (2 if hi / 10 ** np.floor(np.log10(hi / 3)) > 6 else 1)
-    din461(a, "x", "Drop of $R^2$", "", np.arange(0, hi, step), decimals=1 if step < 1 else 0)
+    step = next(st for st in (0.1, 0.2, 0.5, 1.0, 2.0) if hi / st <= 4.5)
+    din461(a, "x", "Drop of $R^2$", "", np.arange(0, hi, step), decimals=1)
 ax[0].set_yticks(np.arange(len(order)), [o[0].upper() + o[1:] for o in order])
 save(fig, "importance")
 

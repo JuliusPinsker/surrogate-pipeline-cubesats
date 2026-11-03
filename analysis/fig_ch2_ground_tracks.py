@@ -1,4 +1,4 @@
-# Chapter 3 figure: 24 h ground tracks of a Molniya-type orbit and a repeat-ground-track orbit, Europe marked
+# Chapter 2 figure: 24 h ground tracks of a Molniya-type orbit and a repeat-ground-track orbit, Europe marked
 # the two orbits are representative examples of the families, not designs taken from the dataset
 import numpy as np
 import matplotlib

@@ -1,4 +1,4 @@
-# Chapter 3 figure: the European analysis region (35-72 N, 10 W-40 E) on a map of Europe
+# Chapter 2 figure: the European analysis region (35-72 N, 10 W-40 E) on a map of Europe
 # needs cartopy; the first run downloads the Natural Earth coastlines once
 import matplotlib
 matplotlib.use("Agg")
