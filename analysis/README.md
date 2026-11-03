@@ -22,9 +22,9 @@ Order: `ch6_oof_predictions.py` must run before the other Chapter 6 scripts, bec
 | `ch5_regeneration_check.py` | Regeneration of all designs and of the labels of eight designs (Section 5.7) |
 | `ch5_timestep_diagnostics.py` | Numbers of gaps and accesses at steps of 120 s and 30 s (Section 5.6) |
 | `ch6_oof_predictions.py` | Out-of-fold predictions; accuracy by group and by regime (Sections 6.2 to 6.4) |
-| `ch6_error_distribution_stats.py` | Distribution of the coverage errors, predictions outside the possible range (Section 6.2) |
+| `ch6_error_distribution_stats.py` | Distribution of the coverage errors (Section 6.2) |
 | `ch6_classifier_by_group.py` | Classifier decisions by sampling group (Section 6.3) |
-| `ch6_spatial_and_design_errors.py` | Errors by latitude and by design, design-level accuracy (Sections 6.2, 6.5 and 6.7) |
+| `ch6_spatial_and_design_errors.py` | Errors by latitude and by design (Sections 6.5 and 6.7) |
 | `ch6_longitude_structure.py` | Structure of the labels and of the predictions along the longitude (Section 6.5) |
 | `ch6_permutation_importance_grouped.py` | Permutation importance of the input groups (Section 6.6) |
 | `ch6_permutation_intermittent.py` | Permutation importance on the intermittent points (Section 6.6) |
