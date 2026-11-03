@@ -10,7 +10,7 @@ All of them are parts of `run_all.sh` and are normally run through it, for examp
 
 Order: `ch6_oof_predictions.py` must run before the other Chapter 6 scripts, because it writes
 `analysis/output/oof.npy`. `ch6_spatial_and_design_errors.py` writes `design_level.csv`, which
-`ch6_design_spread.py` and the figures read. `ch6_global_breakdown.py` needs the output of
+`ch6_design_spread.py`, `ch6_further_details.py` and the figures read. `ch6_global_breakdown.py` needs the output of
 `global_generalisation.py`, and `ch6_benchmark_details.py` the output of `evaluate_real_anchors.py`.
 
 | Script | Thesis result |
@@ -29,8 +29,9 @@ Order: `ch6_oof_predictions.py` must run before the other Chapter 6 scripts, bec
 | `ch6_permutation_importance_grouped.py` | Permutation importance of the input groups (Section 6.6) |
 | `ch6_permutation_intermittent.py` | Permutation importance on the intermittent points (Section 6.6) |
 | `ch6_design_spread.py` | Spread of the satellites of every Walker design (Section 6.7) |
-| `ch6_benchmark_details.py` | Details of the external benchmark (Section 6.10) |
+| `ch6_benchmark_details.py` | Details of the external benchmark, points without access of every constellation (Section 6.10) |
 | `ch6_global_breakdown.py` | Global grid by sampling group and band of latitude (Section 6.11) |
+| `ch6_further_details.py` | Predictions outside the possible range, design-level accuracy, misassigned and missed points, mean gap within the intermittent regime, errors by row of latitude, plane structure, latitude profiles (Sections 6.2 to 6.7) |
 
 The figures are made by the `fig_*.py` scripts, which `FIGURES.md` describes.
 

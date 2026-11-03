@@ -60,3 +60,21 @@ DONE ch6_global_breakdown ch6_design_spread 2026-11-03 21:28:34
 === START ch6_longitude_structure 2026-11-03 21:31:48
 === END ch6_longitude_structure rc=0 8s
 DONE ch6_longitude_structure 2026-11-03 21:31:56
+=== START ch6_further_details 2026-11-03 21:40:44
+=== END ch6_further_details rc=0 4s
+DONE ch6_further_details 2026-11-03 21:40:48
+=== START ch6_further_details 2026-11-03 21:40:54
+=== END ch6_further_details rc=0 4s
+DONE ch6_further_details 2026-11-03 21:40:58
+=== START ch6_benchmark_details 2026-11-03 21:41:27
+=== END ch6_benchmark_details rc=0 2s
+DONE ch6_benchmark_details 2026-11-03 21:41:29
+=== START ch6_further_details 2026-11-03 21:41:37
+=== END ch6_further_details rc=0 5s
+DONE ch6_further_details 2026-11-03 21:41:42
+=== START ch6_further_details 2026-11-03 21:41:57
+=== END ch6_further_details rc=0 4s
+DONE ch6_further_details 2026-11-03 21:42:01
+=== START ch6_further_details 2026-11-03 21:42:12
+=== END ch6_further_details rc=0 4s
+DONE ch6_further_details 2026-11-03 21:42:16

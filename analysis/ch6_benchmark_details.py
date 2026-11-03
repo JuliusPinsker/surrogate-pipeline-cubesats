@@ -21,3 +21,11 @@ print("globalstar: label std coverage %.2f, mean gap %.2f, max gap %.2f | correl
     g.coverage_pct.std(), g.mean_gap_min.std(), g.max_gap_min.std(),
     np.corrcoef(g.coverage_pct, g.cov_pred)[0, 1], np.corrcoef(g.mean_gap_min, g.mg_pred)[0, 1],
     np.corrcoef(g.max_gap_min, g.xg_pred)[0, 1]))
+
+# points without access in the labels and in the predictions of the maximum gap, per constellation
+for name, s in real.groupby("constellation"):
+    lab = np.isclose(s.max_gap_min, WINDOW_MIN)
+    pre = np.isclose(s.xg_pred, WINDOW_MIN)
+    if lab.any() or pre.any():
+        print(f"{name}: labelled without access {lab.sum()} (latitudes {s.latitude[lab].min():.0f} to "
+              f"{s.latitude[lab].max():.0f} N), predicted {pre.sum()}, both {(lab & pre).sum()}")

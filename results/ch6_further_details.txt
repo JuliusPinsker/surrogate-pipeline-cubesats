@@ -1,0 +1,47 @@
+--- predictions outside the possible range ---
+coverage above 100 %: 10.9 % of the points, below 0: 1.4 %
+coverage MAE as predicted 7.45, limited to 0..100: 7.23
+mean_gap_min: negative predictions 9.9 % of the points, MAE as predicted 198.7, negative set to zero 198.3
+max_gap_min: negative predictions 9.6 % of the points, MAE as predicted 208.7, negative set to zero 207.4
+
+--- accuracy at the level of a design (mean over the 1938 points) ---
+MAE 5.38, median 3.15, R2 0.915, rank correlation 0.949
+largest error per group: {'lfc': 22.2, 'molniya': 0.8, 'rgt': 17.3, 'walker': 55.5} | largest overall walker_0104 55.5
+
+--- classifier of the maximum gap: misassigned and missed points ---
+misassigned 1233: true maximum gap median 300 min, coverage median 1.8 %
+missed 2842: predicted maximum gap median 101 min
+misassigned share of the intermittent points: 0.18 %
+
+--- mean gap within the intermittent regime, without the misassigned points ---
+all      n 697875  R2 0.779  MAE 18 min
+walker   n 227431  R2 0.825  MAE 23 min
+rgt      n 237125  R2 0.155  MAE 12 min
+molniya  n  61387  R2 0.507  MAE 38 min
+lfc      n 171932  R2 -1.205  MAE 13 min
+
+--- maximum-gap error and points without access by row of latitude ---
+up to 54 N: maximum-gap MAE 23 to 47 min
+from 55 N: maximum-gap MAE 109 to 890 min, largest at 69 N
+southernmost latitude with points without access: 55 N; share at 72 N: 16.2 %
+
+--- designs of the Walker pattern (Walker and lattice-flower groups) by plane structure ---
+                                     n  coverage_mae  mean_signed
+kind                                                             
+at least 3 planes and 3 per plane  153          10.5         -0.5
+one per plane, several planes       26           9.7          1.5
+single plane                         7          12.4          7.4
+two planes or two per plane         74          11.6          2.4
+
+four designs of the Walker pattern with the largest coverage error (point MAE), signed design-level error
+              T     P   inc  pmae  signed
+design_id                                
+walker_0104  19  19.0  51.5  55.5    55.5
+walker_0134  16   8.0  42.2  40.3    40.3
+walker_0110  54  18.0  41.1  33.1    33.1
+walker_0019  12   6.0  76.7  30.0    30.0
+
+--- coverage along the latitude for the three designs of Figure lat_profiles ---
+walker_0123: 15 satellites, 15 planes, inclination 82.9 deg | labels 60.4 to 100.0 (range 60.4-100.0) | predictions 55.4 to 78.7 (range 55.4-79.7) | first latitude with |prediction - label| >= 5 pp: 36.0 | prediction crosses the labels at []
+rgt_0051: 23 satellites, 23 planes, inclination 95.9 deg | labels 40.4 to 93.9 (range 40.4-93.9) | predictions 41.2 to 72.9 (range 41.2-75.0) | first latitude with |prediction - label| >= 5 pp: 54.0 | prediction crosses the labels at [np.float64(58.0)]
+walker_0104: 19 satellites, 19 planes, inclination 51.5 deg | labels 23.3 to 14.4 (range 14.4-25.4) | predictions 88.1 to 53.9 (range 53.9-90.7) | first latitude with |prediction - label| >= 5 pp: 35.0 | prediction crosses the labels at []
