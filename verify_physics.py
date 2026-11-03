@@ -43,5 +43,5 @@ def check(name, el):
 
 check("LEO circular, 550 km, i = 53 deg", (g.AE + 550, 0.0, 53.0, 40.0, 0.0, 10.0))
 check("Molniya, e = 0.70, i = 63.4 deg", (g.a_from_revs_per_day(2.0), 0.70, 63.4, 50.0, 270.0, 0.0))
-# first satellite of the first repeat-ground-track design, with its corrected mean motion
-check("repeat ground track, first design", g.sample_rgt(1, g.RNG_SEED)[0]["sats"][0])
+# a repeat-ground-track satellite, passed to sgp4 with its refined mean motion
+check("repeat ground track, refined mean motion", g.sample_rgt(1, g.RNG_SEED)[0]["sats"][0])

@@ -9,35 +9,66 @@ for every 1° cell over Europe (35–72°N, 10°W–40°E) directly from constel
 design parameters. Labels come from an SGP4 pipeline with a 10° elevation mask
 over a 30-day window with a 2 min step.
 
+The first draft of the thesis (October 2026) used an earlier version of the generator and
+`training_data1.csv`. That state is kept under the git tag `draft-october-2026`. The current
+code and `training_data2.csv` belong to the revised thesis.
+
 ## Files
 
-**Synthetic training data and model**
+**Synthetic training data**
 
 | file | what it does |
 |---|---|
-| `generate_cells.py` | builds the synthetic training set (500 designs × 1,938 cells) from four sampling groups (walker, rgt, lfc, molniya) |
-| `common.py` | shared settings, derived orbital features and the two-stage gap model |
-| `train_surrogate.py` | grouped 5-fold accuracy, max gap comparison, leave-one-family-out, runtime |
-| `gap_breakdown.py` | gap errors split by regime and family |
+| `generate_cells.py` | builds the synthetic training set (500 designs × 1,938 cells) from four sampling groups (walker, rgt, molniya, lfc) and labels it with SGP4 |
+
+What the four groups are, as implemented:
+
+- `walker`: circular Walker delta patterns T/P/F; altitude, inclination, planes, satellites and the phasing F are all
+  dimensions of one Latin hypercube
+- `rgt`: common-ground-track constellations after Shin et al. (2021). the semi-major axis comes from the
+  J2 repeat condition for N revolutions in D nodal days, is converted to the Kozai mean motion that sgp4 expects and
+  refined until the ascending crossing of the first satellite moves less than 1e-4 deg per repeat cycle; the first
+  satellite is placed over a target point inside the region at the epoch and the others follow on the same track
+- `molniya`: 63.4°, argument of perigee 270°, two revolutions per nodal day with the same J2 repeat condition, so the
+  apogee longitudes stay fixed; the apogee of the first satellite is placed at a sampled longitude inside the region.
+  all satellites share one plane and are spaced evenly in mean anomaly
+- `lfc`: two-dimensional lattice flower parameters N_o, N_so, N_c on circular orbits. on circular orbits this is the
+  same placement rule as `walker` (a Walker-equivalent set with other ranges), so the four groups cover three geometries
+
+Every group is exactly one complete Latin hypercube (seed 42); whole numbers use equal-width bins, so the end values
+are drawn as often as the others.
+
+**Surrogate and evaluation**
+
+| file | what it does |
+|---|---|
+| `common.py` | shared settings, raw and derived features, folds, the two-stage gap model, the chosen settings |
+| `tune.py` | nested choice of feature representation and tree depth (3 inner folds inside each of the 5 outer training folds), writes `results/tuning.json` |
+| `train_surrogate.py` | parts `acc` (held-out designs, xgboost and random forest), `gaps` (single vs two-stage for both gaps), `lgo` (leave one sampling group out), `bench` (runtime) |
+| `gap_breakdown.py` | gap errors split by regime and sampling group |
 | `learning_curve.py` | accuracy vs number of training designs |
-| `verify_physics.py` | checks the elevation math against Skyfield |
+| `global_generalisation.py` | 20 new designs labelled on a global 5° grid, errors inside and outside the training region |
+| `verify_physics.py` | checks the elevation math against Skyfield for a circular, a molniya and an rgt satellite |
 | `timestep_sensitivity.py` | checks how labels change at 2 min / 1 min / 30 s steps |
+| `run_all.sh` | runs every evaluation and analysis in order and writes `results/` |
+| `analysis/` | the checks and figures of the thesis chapters, see `analysis/README.md` and `analysis/FIGURES.md` |
 
 **Real constellation benchmark**
 
 | file | what it does |
 |---|---|
-| `download_tles.py` | downloads TLEs for 9 real constellations from CelesTrak and keeps satellites inside an altitude/inclination band per constellation |
+| `download_tles.py` | downloads TLEs for 9 real constellations from CelesTrak and keeps satellites inside an altitude/inclination band per constellation; also writes `constellations.csv` |
 | `build_real_benchmark.py` | labels them on the same grid, mask, window length and step as the synthetic data |
-| `evaluate_real_anchors.py` | tests the trained surrogate on the real constellations |
+| `evaluate_real_anchors.py` | tests the trained surrogate on the real constellations; the number of planes is counted from the nodes |
 
 **Data in the repo**
 
 | file | what it is |
 |---|---|
 | `9_satellite.csv` | the TLE snapshot used in the thesis, 5,169 satellites, epochs 17–28 May 2026 |
-| `constellations.csv` | constellation metadata and sources |
+| `constellations.csv` | one row per constellation with its documented design (altitude, inclination, planes, Walker notation) and the source of that information, written by `download_tles.py`. it is documentation only: no script reads it, and the plane count used in the benchmark is computed from the TLEs |
 | `coverage_benchmark.csv` | real benchmark labels (9 constellations × 1,938 cells) |
+| `results/` | the output of the evaluation run used in the thesis: one text file per part, `run_log.txt` with start, end and return code of every part, `environment.txt` with the software versions and the md5 of the dataset, `tuning.json` and the prediction files |
 
 ## Setup
 
@@ -45,61 +76,47 @@ over a 30-day window with a 2 min step.
 pip install -r requirements.txt
 ```
 
+The thesis run used Python 3.13 with numpy 2.4.4, pandas 3.0.2, scipy 1.17.1, sgp4 2.27,
+skyfield 1.55, xgboost 3.2.0 and scikit-learn 1.8.0 (see `results/environment.txt`).
+
 ## Run order
 
 ```
-python generate_cells.py            # writes training_data1.csv (a few hours)
-python verify_physics.py
-python timestep_sensitivity.py
-python train_surrogate.py           # or one part: acc, maxgap, lfo, bench
-python gap_breakdown.py
-python learning_curve.py            # optional arg: number of repeats, default 3
-python build_real_benchmark.py      # uses 9_satellite.csv
-python evaluate_real_anchors.py
+python generate_cells.py      # writes training_data2.csv (several hours on two cores, resumes if interrupted)
+./run_all.sh                  # every evaluation, output in results/ (several hours on two cores)
+./run_all.sh tuning accuracy  # or only some parts, appended to results/run_log.txt
 ```
 
 Only run `download_tles.py` if you want a fresh snapshot. CelesTrak serves only
 current TLEs, so it will give different satellites than the thesis used.
 
-## Saving run outputs
-
-Save every run so the thesis numbers can be traced back:
-
-```
-mkdir -p results
-python train_surrogate.py | tee results/train_surrogate.txt
-python gap_breakdown.py | tee results/gap_breakdown.txt
-python learning_curve.py | tee results/learning_curve.txt
-python evaluate_real_anchors.py | tee results/real_anchors.txt
-```
-
 ## Data not in the repo
 
-`training_data1.csv` is about 115 MB, above GitHub's 100 MB limit.
-Download it from Zenodo: https://doi.org/10.5281/zenodo.22925380
-(md5 `b822bcfb78b1295cbb6e153e13ffe4ec`), or regenerate it with `generate_cells.py`.
+`training_data2.csv` is larger than GitHub's 100 MB limit.
+Download it from Zenodo: <NEW DOI>
+(md5 `<NEW MD5>`), or regenerate it with `generate_cells.py`.
+The dataset of the first draft, `training_data1.csv`, stays available at
+https://doi.org/10.5281/zenodo.22925380 (md5 `b822bcfb78b1295cbb6e153e13ffe4ec`).
 
 ## Notes
 
 - validation is always split by design, so no grid cell of one design is in both train and test
+- the depth and the feature representation are chosen inside the training folds only (`tune.py`), so the test folds
+  behind the reported scores never take part in a choice. to keep this affordable the inner folds use every second
+  latitude and longitude of each design (494 of 1,938 cells)
 - gaps are uncovered runs inside the 30-day window, including runs touching its start or end;
-  max gap = the longest one, so a cell with no access in the window gets exactly 43,200 min
-- in a small sensitivity test (88 cells, 10 days, one design per group) the 2 min step changed coverage and max gap
-  very little, but region-averaged mean gap for the rgt design fell from 50.9 to 39.8 min at 30 s (see `timestep_sensitivity.py`)
-- the four sampling groups are not four distinct geometries: `lfc` uses the same placement formula as `walker`
-  (a walker-equivalent subset with different sampling ranges), and `rgt` designs are single-plane circular orbits at
-  an integer revs-per-day ratio without the J2 repeat condition, so their ground tracks drift a few degrees per cycle
-- no SGP4 propagation errors occurred for any of the 500 designs over the 30-day window (checked at 10 min steps)
-- fed identical satellites, `build_real_benchmark.py` and `generate_cells.py` agree within 0.01 pp coverage and give the same max gaps
+  a cell with no access in the window gets exactly 43,200 min for both gap labels, so both gap targets use the
+  two-stage model (classifier for "no access", regressor for the rest)
+- in a small sensitivity test (88 cells, 10 days, one design per group) the 2 min step changes coverage and max gap
+  very little, but the mean gap of designs with many short passes is longer than at 30 s (see `timestep_sensitivity.py`)
 - the synthetic run starts 20 May 2026, the real one 25 May 2026 (close to the TLE epochs);
   both use a 30-day window and 2 min step. the effect of this 5-day offset was not tested
-- rerunning `build_real_benchmark.py` on `9_satellite.csv` reproduces `coverage_benchmark.csv` exactly
-  (checked on 8 constellations over 60 cells; Starlink needs more memory than the test machine had)
-- the real window (25 May – 24 June 2026) starts before most LEO TLE epochs (26–28 May), so those are
-  propagated a few days backward and ~27 days forward; SGP4 accuracy drops over such spans, so the labels
-  are model estimates, not measured service
-- only Globalstar falls within the training ranges of altitude, inclination and satellite count, and even
-  then its plane layout and phasing are not given to the model; treat all 9 as tests outside the sampled design space
+- only Globalstar falls within the training ranges of altitude, inclination and satellite count; treat the other
+  8 as tests outside the sampled design space
+- the plane count of the real constellations is counted from the nodes (moved to the window start with the J2 rate,
+  cut at half the documented plane spacing, single stray satellites not counted). it gives the documented counts for
+  Globalstar, GPS, Galileo, GLONASS, Iridium NEXT and OneWeb; Starlink's planes cannot be separated this way, so it
+  stays empty, as for Planet and Spire
 - `mean_latency_ms` is only the round-trip light time to the nearest visible satellite, not network latency,
   and the surrogate does not predict it
 - the "Starlink Shell 1" filter (52–54°) also picks up other shells near 53°, so it holds more satellites than shell 1 alone

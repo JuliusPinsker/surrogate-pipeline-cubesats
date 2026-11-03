@@ -42,3 +42,8 @@ print(f"{'designs':>8s}" + "".join(f"{t:>20s}" for t in TARGETS))
 for n in SIZES:
     print(f"{n:8d}" + "".join(f"{np.mean(scores[t][n]):>13.3f} +/- {np.std(scores[t][n]):.3f}"
                              for t in TARGETS))
+
+# machine-readable copy for the figure script
+import pandas as pd
+pd.DataFrame([dict(designs=n, target=t, r2_mean=np.mean(scores[t][n]), r2_std=np.std(scores[t][n]))
+              for n in SIZES for t in TARGETS]).to_csv("results/learning_curve.csv", index=False)
