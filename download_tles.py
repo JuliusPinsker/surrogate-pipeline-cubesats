@@ -13,7 +13,7 @@ FILTER_OPERATIONAL = True   # False keeps every satellite
 
 # celestrak blocks the default python user agent, so identify properly and go slow
 REQUEST_HEADERS = {
-    "User-Agent": "FAU-FAPS-Thesis-Surrogate/1.0 (academic research, contact: anandu.babu@fau.de)"
+    "User-Agent": "FAU-FAPS-Thesis-Surrogate/1.0 (academic research; https://github.com/JuliusPinsker/surrogate-pipeline-cubesats)"
 }
 REQUEST_DELAY_SECONDS = 3
 

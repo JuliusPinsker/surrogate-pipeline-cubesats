@@ -376,7 +376,7 @@ def _time_arrays(ts):
     return jds, frs, times.ut1, epoch_days, n_steps
 
 
-def generate(batch=BATCH, out_csv="training_data1.csv", verbose=True):
+def generate(batch=BATCH, out_csv="training_data2.csv", verbose=True):
     ts = load.timescale()
     jds, frs, jd_ut1, epoch_days, n_steps = _time_arrays(ts)
     obs, up, n_grid, lat_flat, lon_flat = build_grid()

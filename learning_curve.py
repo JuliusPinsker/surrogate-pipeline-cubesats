@@ -2,9 +2,8 @@
 import sys
 import warnings
 import numpy as np
-from xgboost import XGBRegressor
 from sklearn.metrics import r2_score
-from common import load_data, XGB, FEATS, TARGETS, SEED
+from common import load_data, load_tuning, config, make_model, TARGETS, SEED
 
 warnings.filterwarnings("ignore")
 
@@ -12,13 +11,14 @@ SIZES = [50, 100, 200, 300, 400]
 N_REPEATS = int(sys.argv[1]) if len(sys.argv) > 1 else 3   # different random test sets
 
 df = load_data()
+tun = load_tuning()
 fam_of = df.groupby("design_id")["family"].first()
 scores = {t: {n: [] for n in SIZES} for t in TARGETS}
 
 for rep in range(N_REPEATS):
     rng = np.random.default_rng(SEED + rep)
     test_ids, pool = [], {}
-    # hold out 20% of each family as the test set, the rest is the training pool
+    # hold out 20% of each group as the test set, the rest is the training pool
     for f, ids in fam_of.groupby(fam_of).groups.items():
         ids = rng.permutation(np.array(list(ids), dtype=object))
         k = round(len(ids) * 0.2)
@@ -28,15 +28,14 @@ for rep in range(N_REPEATS):
     test = df[df["design_id"].isin(test_ids)]
 
     for n in SIZES:
-        # same family mix as the full dataset, nested so bigger sets contain smaller ones
+        # same group mix as the full dataset, nested so bigger sets contain smaller ones
         train_ids = [i for v in pool.values() for i in v[:round(n * len(v) / n_pool)]]
         train = df[df["design_id"].isin(train_ids)]
         for t in TARGETS:
-            f = FEATS[t]
-            # plain xgboost for every target, the curve is only about data size
-            p = XGBRegressor(**XGB).fit(train[f], train[t]).predict(test[f])
+            feats, depth = config(t, None, tun)   # settings of the final model
+            p = make_model(t, depth).fit(train[feats], train[t]).predict(test[feats])
             scores[t][n].append(r2_score(test[t], p))
-    print(f"repeat {rep + 1}/{N_REPEATS} done")
+    print(f"repeat {rep + 1}/{N_REPEATS} done", flush=True)
 
 print(f"\nR2 on unseen designs, mean +/- std over {N_REPEATS} test set(s)")
 print(f"{'designs':>8s}" + "".join(f"{t:>20s}" for t in TARGETS))

@@ -30,7 +30,7 @@ def check(name, el):
     times = ts.utc(y, mo, d, h, mi, se + secs)
     jds, frs = np.full(len(secs), jd0), fr0 + secs / 86400.0
 
-    sat = EarthSatellite.from_satrec(g.make_satrec(*el, epoch_days), ts)
+    sat = EarthSatellite.from_satrec(g.make_satrec(*el[:6], epoch_days, *el[6:]), ts)
     print(f"\n{name}")
     for lat, lon in SITES:
         e_gen = generator_elevation(el, epoch_days, jds, frs, times.ut1, lat, lon)
@@ -43,3 +43,5 @@ def check(name, el):
 
 check("LEO circular, 550 km, i = 53 deg", (g.AE + 550, 0.0, 53.0, 40.0, 0.0, 10.0))
 check("Molniya, e = 0.70, i = 63.4 deg", (g.a_from_revs_per_day(2.0), 0.70, 63.4, 50.0, 270.0, 0.0))
+# first satellite of the first repeat-ground-track design, with its corrected mean motion
+check("repeat ground track, first design", g.sample_rgt(1, g.RNG_SEED)[0]["sats"][0])
