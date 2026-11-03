@@ -1,0 +1,24 @@
+fold 0 done
+fold 1 done
+fold 2 done
+fold 3 done
+fold 4 done
+pooled out-of-fold, all rows
+  coverage_pct  R2 0.879  MAE 7.45
+  mean_gap_min  R2 0.861  MAE 198.66
+  max_gap_min   R2 0.863  MAE 208.69
+
+per sampling group (pooled out-of-fold)
+  walker   coverage_pct R2 0.703 MAE 12.14 | mean_gap_min R2 0.787 MAE 254.27 | max_gap_min R2 0.792 MAE 266.47 | coverage label mean 65.2 std 29.0
+  rgt      coverage_pct R2 0.809 MAE 6.63 | mean_gap_min R2 0.905 MAE 228.92 | max_gap_min R2 0.905 MAE 233.49 | coverage label mean 35.2 std 20.2
+  molniya  coverage_pct R2 0.973 MAE 0.56 | mean_gap_min R2 0.882 MAE 21.18 | max_gap_min R2 0.897 MAE 18.81 | coverage label mean 96.9 std 5.4
+  lfc      coverage_pct R2 0.861 MAE 8.91 | mean_gap_min R2 0.850 MAE 264.55 | max_gap_min R2 0.851 MAE 290.49 | coverage label mean 60.6 std 30.8
+
+classifier (maximum gap): wrongly assigned 1233 missed 2842
+
+intermittent maximum gap: n, label mean/std | R2, MAE | without wrongly assigned rows: n, R2, MAE, median AE | wrongly assigned | reference MAE, R2
+  all      n  699108 mean     76 std    176 | R2 -100.694 MAE   108 | n  697875 R2  0.628 MAE    34 medAE    17 |  1233 | ref MAE    71 R2 0.018
+  walker   n  227839 mean     86 std    263 | R2  -43.616 MAE   113 | n  227431 R2  0.730 MAE    39 medAE    19 |   408 | ref MAE   112 R2 -0.011
+  rgt      n  237746 mean     50 std     87 | R2 -626.991 MAE   130 | n  237125 R2  0.082 MAE    18 medAE    13 |   621 | ref MAE    28 R2 -0.002
+  molniya  n   61387 mean    155 std     62 | R2    0.560 MAE    33 | n   61387 R2  0.560 MAE    33 medAE    30 |     0 | ref MAE    50 R2 -0.000
+  lfc      n  172136 mean     71 std    137 | R2 -111.994 MAE   100 | n  171932 R2  0.510 MAE    50 medAE    22 |   204 | ref MAE    85 R2 -0.004

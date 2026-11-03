@@ -1,0 +1,22 @@
+
+mean_gap_min (two-stage, 5-fold out-of-fold)
+  all points                       n= 969000  R2=   0.861  MAE=   199 min
+  points with access               n= 938882  R2=-386.479  MAE=    74 min
+  intermittent (gap > 0)           n= 699108  R2=-406.449  MAE=    94 min
+    intermittent, walker           n= 227839  R2=-187.739  MAE=   100 min
+    intermittent, rgt              n= 237746  R2=-5780.691  MAE=   125 min
+    intermittent, lfc              n= 172136  R2=-1655.304  MAE=    64 min
+    intermittent, molniya          n=  61387  R2=   0.507  MAE=    38 min
+
+max_gap_min (two-stage, 5-fold out-of-fold)
+  all points                       n= 969000  R2=   0.863  MAE=   209 min
+  points with access               n= 938882  R2= -96.058  MAE=    85 min
+  intermittent (gap > 0)           n= 699108  R2=-100.694  MAE=   108 min
+    intermittent, walker           n= 227839  R2= -43.616  MAE=   113 min
+    intermittent, rgt              n= 237746  R2=-626.991  MAE=   130 min
+    intermittent, lfc              n= 172136  R2=-111.994  MAE=   100 min
+    intermittent, molniya          n=  61387  R2=   0.560  MAE=    33 min
+
+no-access classifier (maximum gap): F1 = 0.930  recall = 0.906
+points with access wrongly called no-access: 1233
+no-access points missed: 2842

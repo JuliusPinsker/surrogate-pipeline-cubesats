@@ -1,0 +1,9 @@
+MAE 7.45  median AE 4.68  p90 18.68  p99 36.28
+mean signed 0.37  median signed -0.07  above 48.7%  below 51.3%
+share |e| <= 5 pp: 51.7%
+share |e| <= 10 pp: 71.3%
+share |e| <= 20 pp: 91.4%
+walker   bias 1.20  median -0.69  |e|<=5 28.0%  |e|<=10 51.1%  |e|>20 18.8%
+rgt      bias -0.02  median -0.07  |e|<=5 50.3%  |e|<=10 76.4%  |e|>20 3.6%
+molniya  bias 0.02  median -0.04  |e|<=5 99.6%  |e|<=10 99.9%  |e|>20 0.0%
+lfc      bias 0.06  median 0.05  |e|<=5 37.7%  |e|<=10 64.1%  |e|>20 9.0%

@@ -1,0 +1,12 @@
+rows 969000 cols 24 designs 500
+per-design rows [1938]
+missing labels 0
+dup design+cell 0
+cov range 0.0 100.0 mean range 0.0 43200.0 max range 0.0 43200.0
+max gap multiple of 2: True
+mean<=max: True
+cov==0 <=> max==W: True 30118
+cov==100 <=> max==0: True 239774
+implied gap count integer (|dev|<1e-3): 1.0 max dev 6.139089236967266e-12
+max<=total gap: True
+coverage on step grid: 3.637978807091713e-12

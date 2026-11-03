@@ -1,0 +1,19 @@
+Starlink Shell 1: planes not resolved (largest gap inside 2.4 deg, smallest gap between 2.6 deg), left empty
+planes from the node clustering: {'GLONASS': 3, 'GPS': 6, 'Galileo': 3, 'Globalstar': 8, 'Iridium NEXT': 6, 'OneWeb': 12, 'Starlink Shell 1': nan}
+training range: altitude 404-1495 km | satellites 2-64 | inclination 40.1-99.9 deg
+
+constellation       sats planes  alt km in range  cov act  cov pred  cov MAE  r cov  mgap MAE  xgap MAE
+GLONASS               28      3   19130       no    100.0      91.3      8.7    nan      26.0      21.1
+GPS                   32      6   20182       no    100.0      92.1      7.9    nan      26.2      20.7
+Galileo               31      3   23234       no    100.0      89.8     10.2    nan      26.2      21.1
+Globalstar            24      8    1414      yes     94.1      86.3      7.9  0.949       4.0      19.1
+Iridium NEXT          74      6     775       no    100.0      84.1     15.9  0.323      24.5      19.3
+OneWeb               648     12    1200       no    100.0      88.4     11.9    nan       5.4      18.1
+Planet               134      -     466       no     53.9      47.8      8.5  0.992      11.2     123.5
+Spire                 73      -     530       no     72.3      48.1     24.2  0.990      20.4      30.7
+Starlink Shell 1    4125      -     493       no     88.6      36.8     53.3  0.717      28.3      20.6
+
+in range: ['Globalstar']
+  coverage_pct  R2 = 0.344  MAE = 7.93
+  mean_gap_min  R2 = -20.381  MAE = 4.03
+  max_gap_min   R2 = -61.612  MAE = 19.10

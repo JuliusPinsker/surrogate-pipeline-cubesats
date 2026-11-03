@@ -1,0 +1,1 @@
+designs 500 with any sgp4 error code 0 {'walker': ['n'], 'rgt': ['n'], 'molniya': ['d'], 'lfc': ['n']}

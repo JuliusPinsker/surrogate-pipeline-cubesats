@@ -1,0 +1,8 @@
+walker 24 120 gaps 58865 accesses 58900 median access min 8.0 accesses<=2min 1533
+walker 24 30 gaps 65100 accesses 65133 median access min 9.0 accesses<=2min 1678
+rgt 23 120 gaps 60094 accesses 60130 median access min 14.0 accesses<=2min 871
+rgt 23 30 gaps 62350 accesses 62375 median access min 14.0 accesses<=2min 729
+molniya 3 120 gaps 370 accesses 458 median access min 1238.0 accesses<=2min 0
+molniya 3 30 gaps 370 accesses 458 median access min 1238.5 accesses<=2min 0
+lfc 15 120 gaps 54920 accesses 54901 median access min 8.0 accesses<=2min 2707
+lfc 15 30 gaps 56502 accesses 56474 median access min 7.5 accesses<=2min 1772

@@ -1,0 +1,33 @@
+dataset: training_data2.csv
+  coverage_pct  within-row longitude variance / total variance = 0.0376 %
+  mean_gap_min  within-row longitude variance / total variance = 0.1805 %
+  max_gap_min   within-row longitude variance / total variance = 0.1735 %
+  coverage range across the 51 points of a row, mean per group (pp): {'lfc': 0.14, 'molniya': 0.4, 'rgt': 2.24, 'walker': 0.12} | largest 19.4 ('rgt', 'rgt_0030')
+  per design, share of its own coverage_pct variance along longitude (%, designs with a varying label):
+         median  upper quartile    max
+family                                
+lfc        0.00            0.00   0.63
+molniya    0.03            0.23   8.19
+rgt        0.31            1.52  21.34
+walker     0.00            0.00   4.41
+  per design, share of its own mean_gap_min variance along longitude (%, designs with a varying label):
+         median  upper quartile    max
+family                                
+lfc        0.00            0.01   7.12
+molniya    0.03            0.23  10.13
+rgt        2.86           12.19  70.70
+walker     0.00            0.01   4.30
+  per design, share of its own max_gap_min variance along longitude (%, designs with a varying label):
+         median  upper quartile    max
+family                                
+lfc        0.03            0.24   7.12
+molniya    0.04            0.24   8.06
+rgt        3.78           12.18  88.47
+walker     0.01            0.14   7.41
+  longitude pattern, coverage_pct  all         : correlation 0.008, R2 of the deviations -0.000
+  longitude pattern, coverage_pct  rgt+molniya : correlation 0.009, R2 of the deviations -0.000
+  standard deviation across a row (pp), predictions: mean 0.003, max 0.283 | labels: mean 0.238, max 6.653
+  longitude pattern, mean_gap_min  all         : correlation 0.000, R2 of the deviations 0.000
+  longitude pattern, mean_gap_min  rgt+molniya : correlation 0.000, R2 of the deviations 0.000
+  longitude pattern, max_gap_min   all         : correlation 0.000, R2 of the deviations -0.000
+  longitude pattern, max_gap_min   rgt+molniya : correlation 0.000, R2 of the deviations -0.000

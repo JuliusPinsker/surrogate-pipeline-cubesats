@@ -1,0 +1,8 @@
+baseline intermittent MAE 108.7 min
+  latitude                         +  1208.9 +/- 102.5 min
+  inclination                      +  1033.9 +/- 113.7 min
+  orbit size and shape             +   450.3 +/- 246.0 min
+  constellation size and planes    +    28.4 +/- 20.3 min
+  node and argument of perigee     +     0.1 +/- 9.7 min
+  longitude                        +     0.0 +/- 0.0 min
+  target point                     +    -4.6 +/- 9.4 min

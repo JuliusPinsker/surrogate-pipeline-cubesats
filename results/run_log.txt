@@ -1,0 +1,62 @@
+=== START verify_physics 2026-11-03 19:12:20
+=== END verify_physics rc=0 1s
+=== START timestep_sensitivity 2026-11-03 19:12:21
+=== END timestep_sensitivity rc=0 13s
+=== START tuning 2026-11-03 19:12:34
+=== END tuning rc=0 3130s
+DONE verify_physics timestep_sensitivity tuning 2026-11-03 20:04:44
+=== START tuning_summary 2026-11-03 20:04:49
+=== END tuning_summary rc=0 1s
+=== START accuracy 2026-11-03 20:04:50
+=== END accuracy rc=0 1604s
+=== START gap_forms 2026-11-03 20:31:34
+=== END gap_forms rc=0 277s
+=== START gap_breakdown 2026-11-03 20:36:11
+=== END gap_breakdown rc=0 187s
+=== START leave_group_out 2026-11-03 20:39:18
+=== END leave_group_out rc=0 176s
+DONE tuning_summary accuracy gap_forms gap_breakdown leave_group_out 2026-11-03 20:42:14
+=== START real_anchors 2026-11-03 20:42:20
+=== END real_anchors rc=0 57s
+=== START runtime 2026-11-03 20:43:17
+=== END runtime rc=0 224s
+=== START learning_curve 2026-11-03 20:47:01
+=== END learning_curve rc=0 403s
+=== START global_generalisation 2026-11-03 20:53:44
+=== END global_generalisation rc=0 1014s
+DONE real_anchors runtime learning_curve global_generalisation 2026-11-03 21:10:38
+=== START ch6_oof_predictions 2026-11-03 21:10:54
+=== END ch6_oof_predictions rc=0 226s
+=== START ch6_error_distribution_stats 2026-11-03 21:14:40
+=== END ch6_error_distribution_stats rc=0 5s
+=== START ch6_classifier_by_group 2026-11-03 21:14:45
+=== END ch6_classifier_by_group rc=0 4s
+=== START ch6_spatial_and_design_errors 2026-11-03 21:14:49
+=== END ch6_spatial_and_design_errors rc=0 4s
+=== START ch6_longitude_structure 2026-11-03 21:14:53
+=== END ch6_longitude_structure rc=0 7s
+=== START ch6_permutation_grouped 2026-11-03 21:15:00
+=== END ch6_permutation_grouped rc=0 84s
+=== START ch6_permutation_intermittent 2026-11-03 21:16:24
+=== END ch6_permutation_intermittent rc=0 43s
+=== START ch6_benchmark_details 2026-11-03 21:17:07
+=== END ch6_benchmark_details rc=0 1s
+DONE ch6_oof_predictions ch6_error_distribution_stats ch6_classifier_by_group ch6_spatial_and_design_errors ch6_longitude_structure ch6_permutation_grouped ch6_permutation_intermittent ch6_benchmark_details 2026-11-03 21:17:08
+=== START ch5_dataset_consistency 2026-11-03 21:17:13
+=== END ch5_dataset_consistency rc=0 3s
+=== START ch5_regeneration_check 2026-11-03 21:17:16
+=== END ch5_regeneration_check rc=0 401s
+=== START ch5_closure_check 2026-11-03 21:23:57
+=== END ch5_closure_check rc=0 42s
+=== START ch5_sgp4_error_codes 2026-11-03 21:24:39
+=== END ch5_sgp4_error_codes rc=0 153s
+=== START ch5_timestep_diagnostics 2026-11-03 21:27:12
+=== END ch5_timestep_diagnostics rc=0 12s
+=== START ch6_global_breakdown 2026-11-03 21:28:31
+=== END ch6_global_breakdown rc=0 2s
+=== START ch6_design_spread 2026-11-03 21:28:33
+=== END ch6_design_spread rc=0 1s
+DONE ch6_global_breakdown ch6_design_spread 2026-11-03 21:28:34
+=== START ch6_longitude_structure 2026-11-03 21:31:48
+=== END ch6_longitude_structure rc=0 8s
+DONE ch6_longitude_structure 2026-11-03 21:31:56

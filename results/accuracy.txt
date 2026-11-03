@@ -1,0 +1,6 @@
+969,000 rows | 500 designs
+
+--- held-out designs (5-fold, nested choice of depth and representation) ---
+coverage_pct  xgboost R2 = 0.879 +/- 0.018  MAE = 7.45 pp | random forest R2 = 0.776 +/- 0.028  MAE = 9.09 pp
+mean_gap_min  xgboost R2 = 0.862 +/- 0.029  MAE = 198.66 min | random forest R2 = 0.716 +/- 0.055  MAE = 384.77 min
+max_gap_min   xgboost R2 = 0.864 +/- 0.029  MAE = 208.69 min | random forest R2 = 0.722 +/- 0.053  MAE = 387.99 min

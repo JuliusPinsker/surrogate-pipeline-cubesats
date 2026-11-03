@@ -1,0 +1,10 @@
+{'walker': 150, 'rgt': 130, 'molniya': 110, 'lfc': 110}
+design parameter mismatches over 500 designs: 0 | ids equal: True
+walker_0000 55 grid order ok True max abs diff cov/mgap/xgap 1.4210854715202004e-14 8.881784197001252e-16 0.0 115.4s
+walker_0149 48 grid order ok True max abs diff cov/mgap/xgap 1.4210854715202004e-14 7.105427357601002e-15 0.0 93.7s
+rgt_0000 20 grid order ok True max abs diff cov/mgap/xgap 1.4210854715202004e-14 7.105427357601002e-15 0.0 40.5s
+rgt_0129 22 grid order ok True max abs diff cov/mgap/xgap 7.105427357601002e-15 7.105427357601002e-15 0.0 43.6s
+molniya_0000 4 grid order ok True max abs diff cov/mgap/xgap 1.4210854715202004e-14 5.684341886080802e-14 0.0 6.8s
+molniya_0109 7 grid order ok True max abs diff cov/mgap/xgap 1.4210854715202004e-14 5.684341886080802e-14 0.0 14.2s
+lfc_0000 9 grid order ok True max abs diff cov/mgap/xgap 7.105427357601002e-15 1.4210854715202004e-14 0.0 18.7s
+lfc_0109 24 grid order ok True max abs diff cov/mgap/xgap 7.105427357601002e-15 1.7763568394002505e-15 0.0 49.5s

@@ -1,0 +1,43 @@
+labelled global_walker_0 (33 satellites)
+labelled global_walker_1 (16 satellites)
+labelled global_walker_2 (18 satellites)
+labelled global_walker_3 (45 satellites)
+labelled global_walker_4 (60 satellites)
+labelled global_rgt_0 (23 satellites)
+labelled global_rgt_1 (8 satellites)
+labelled global_rgt_2 (15 satellites)
+labelled global_rgt_3 (12 satellites)
+labelled global_rgt_4 (19 satellites)
+labelled global_molniya_0 (11 satellites)
+labelled global_molniya_1 (9 satellites)
+labelled global_molniya_2 (2 satellites)
+labelled global_molniya_3 (6 satellites)
+labelled global_molniya_4 (5 satellites)
+labelled global_lfc_0 (40 satellites)
+labelled global_lfc_1 (14 satellites)
+labelled global_lfc_2 (12 satellites)
+labelled global_lfc_3 (12 satellites)
+labelled global_lfc_4 (30 satellites)
+
+20 new designs, 35 x 72 grid points
+
+coverage_pct
+  1 training region                      points   1760  R2    0.925  MAE      5.56
+  2 same latitudes, other longitudes     points   9760  R2    0.925  MAE      5.58
+  3 north of 72 N                        points   4320  R2    0.798  MAE     12.18
+  4 0 to 35 N                            points  10080  R2    0.788  MAE      8.81
+  5 southern hemisphere                  points  24480  R2   -0.538  MAE     27.79
+
+mean_gap_min
+  1 training region                      points   1760  R2    1.000  MAE     18.48
+  2 same latitudes, other longitudes     points   9760  R2    1.000  MAE     18.73
+  3 north of 72 N                        points   4320  R2    0.534  MAE   3612.86
+  4 0 to 35 N                            points  10080  R2    0.664  MAE     45.08
+  5 southern hemisphere                  points  24480  R2   -0.061  MAE   2455.86
+
+max_gap_min
+  1 training region                      points   1760  R2    1.000  MAE     25.45
+  2 same latitudes, other longitudes     points   9760  R2    1.000  MAE     25.92
+  3 north of 72 N                        points   4320  R2    0.534  MAE   3617.78
+  4 0 to 35 N                            points  10080  R2    0.366  MAE     76.34
+  5 southern hemisphere                  points  24480  R2   -0.062  MAE   2526.72

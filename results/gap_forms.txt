@@ -1,0 +1,10 @@
+969,000 rows | 500 designs
+
+--- gap targets: single regressor vs two-stage model ---
+window = 43200 min | points with no access in the window: 3.11%
+mean_gap_min  single     R2 = 0.665 +/- 0.035 | MAE all points = 1616 min | MAE points with access = 1131 min
+mean_gap_min  two-stage  R2 = 0.862 +/- 0.029 | MAE all points = 199 min | MAE points with access = 74 min
+mean_gap_min  no-access classifier F1 = 0.931 +/- 0.015  recall = 0.907 +/- 0.028
+max_gap_min   single     R2 = 0.672 +/- 0.036 | MAE all points = 1607 min | MAE points with access = 1127 min
+max_gap_min   two-stage  R2 = 0.864 +/- 0.029 | MAE all points = 209 min | MAE points with access = 85 min
+max_gap_min   no-access classifier F1 = 0.931 +/- 0.015  recall = 0.907 +/- 0.028

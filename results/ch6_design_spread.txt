@@ -1,0 +1,17 @@
+largest angle between two satellites of a Walker design (deg), median over 12 instants
+all 260 designs: min 102.4, median 177.4, max 180.0
+26 designs with one satellite per plane: min 102.4, median 167.4, max 174.4
+
+four designs with the largest coverage error
+              T   P   F   inc  largest_separation  coverage_mae
+design                                                         
+walker_0104  19  19  18  51.5               102.4          55.5
+walker_0134  16   8   7  42.2               180.0          40.3
+walker_0110  54  18  15  41.1               143.0          33.1
+walker_0019  12   6   5  76.7               180.0          30.0
+
+designs whose largest separation is below 120 deg
+              T   P   F   inc  largest_separation  coverage_mae
+design                                                         
+walker_0104  19  19  18  51.5               102.4          55.5
+walker_0095  14  14   0  51.8               114.5           8.5

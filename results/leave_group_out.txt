@@ -1,0 +1,10 @@
+969,000 rows | 500 designs
+
+--- leave one sampling group out (settings of the final model) ---
+held out      coverage_pct    mean_gap_min     max_gap_min
+lfc          R2=   0.812   R2=   0.831   R2=   0.831
+molniya      R2= -86.993   R2=  -0.066   R2=  -2.069
+rgt          R2=   0.742   R2=   0.853   R2=   0.853
+walker       R2=   0.627   R2=   0.794   R2=   0.799
+note: the held-out group's own columns are empty in training, so this is
+      partly physical and partly feature extrapolation

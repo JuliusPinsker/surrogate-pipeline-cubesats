@@ -1,0 +1,38 @@
+coverage by part of the grid and sampling group (pp; no_access as a share)
+                                            points     mae  mean_signed  labelled  predicted  no_access
+band                               family                                                              
+1 training region                  lfc         440   6.217       -1.635    58.564     56.929      0.025
+                                   molniya     440   0.401       -0.011    96.367     96.357      0.000
+                                   rgt         440   6.513       -2.674    42.718     40.044      0.075
+                                   walker      440   9.089        0.648    66.075     66.723      0.025
+2 same latitudes, other longitudes lfc        2440   6.214       -1.640    58.567     56.927      0.025
+                                   molniya    2440   0.479        0.034    96.250     96.284      0.000
+                                   rgt        2440   6.510       -2.737    42.707     39.970      0.075
+                                   walker     2440   9.101        0.660    66.071     66.731      0.025
+3 north of 72 N                    lfc        1080  16.117        1.185    53.697     54.882      0.267
+                                   molniya    1080   0.190       -0.171   100.000     99.829      0.000
+                                   rgt        1080  15.567        3.642    43.759     47.401      0.333
+                                   walker     1080  16.866        8.906    49.938     58.844      0.333
+4 0 to 35 N                        lfc        2520  10.758        6.419    47.607     54.025      0.000
+                                   molniya    2520   8.441        8.429    75.821     84.250      0.000
+                                   rgt        2520   7.706        7.104    26.934     34.038      0.000
+                                   walker     2520   8.317        7.508    59.939     67.448      0.000
+5 southern hemisphere              lfc        6120  22.384       -0.669    54.695     54.025      0.059
+                                   molniya    6120  54.494       54.494    29.756     84.250      0.000
+                                   rgt        6120  16.479       -3.960    37.956     33.996      0.094
+                                   walker     6120  17.822        5.461    61.986     67.448      0.071
+
+southern hemisphere by band of latitude
+               points     mae  mean_signed  labelled  predicted  no_access
+lat_band                                                                  
+south of 72 S    4320  49.415       19.340    40.590      59.93      0.233
+35 to 72 S      11520  29.757       12.505    47.424      59.93      0.031
+0 to 35 S        8640  14.368       12.845    47.084      59.93      0.000
+
+labelled and predicted coverage between 35 and 72 degrees, both hemispheres (%)
+         north_labelled  north_predicted  south_labelled  south_predicted
+family                                                                   
+lfc               58.57            56.93           59.13            54.03
+molniya           96.27            96.30           20.46            84.25
+rgt               42.71            39.98           43.41            34.00
+walker            66.07            66.73           66.69            67.45

@@ -1,0 +1,5 @@
+walker   no access   7599  recognised   6426  missed  1173  wrongly assigned   408  recall 0.846  F1 0.890
+rgt      no access  14053  recognised  13404  missed   649  wrongly assigned   621  recall 0.954  F1 0.955
+lfc      no access   8466  recognised   7446  missed  1020  wrongly assigned   204  recall 0.880  F1 0.924
+molniya  no access      0  recognised      0  missed     0  wrongly assigned     0  recall nan  F1 nan
+all      no access  30118  recognised  27276  missed  2842  wrongly assigned  1233  recall 0.906  F1 0.930

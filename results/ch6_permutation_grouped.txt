@@ -1,0 +1,32 @@
+fold 0 done
+fold 1 done
+fold 2 done
+fold 3 done
+fold 4 done
+
+coverage_pct baseline R2 0.879 MAE 7.45
+  constellation size and planes    dR2   0.322 +/- 0.087   dMAE      7.45
+  inclination                      dR2   0.275 +/- 0.058   dMAE      4.98
+  latitude                         dR2   0.227 +/- 0.018   dMAE      5.95
+  orbit size and shape             dR2   0.200 +/- 0.061   dMAE      5.00
+  node and argument of perigee     dR2   0.000 +/- 0.000   dMAE      0.01
+  target point                     dR2   0.000 +/- 0.001   dMAE      0.01
+  longitude                        dR2   0.000 +/- 0.000   dMAE     -0.00
+
+mean_gap_min baseline R2 0.862 MAE 198.66
+  inclination                      dR2   1.586 +/- 0.112   dMAE   2067.80
+  latitude                         dR2   1.361 +/- 0.073   dMAE   1776.58
+  orbit size and shape             dR2   0.404 +/- 0.087   dMAE    524.99
+  node and argument of perigee     dR2   0.004 +/- 0.012   dMAE      5.01
+  target point                     dR2   0.004 +/- 0.010   dMAE      4.70
+  longitude                        dR2   0.000 +/- 0.000   dMAE     -0.00
+  constellation size and planes    dR2  -0.008 +/- 0.008   dMAE      2.17
+
+max_gap_min baseline R2 0.864 MAE 208.69
+  inclination                      dR2   1.587 +/- 0.112   dMAE   2070.02
+  latitude                         dR2   1.362 +/- 0.075   dMAE   1779.78
+  orbit size and shape             dR2   0.404 +/- 0.087   dMAE    526.33
+  node and argument of perigee     dR2   0.004 +/- 0.011   dMAE      5.18
+  target point                     dR2   0.004 +/- 0.010   dMAE      4.66
+  longitude                        dR2  -0.000 +/- 0.000   dMAE     -0.00
+  constellation size and planes    dR2  -0.008 +/- 0.008   dMAE     20.27

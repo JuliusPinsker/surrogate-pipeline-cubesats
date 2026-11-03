@@ -1,0 +1,14 @@
+rgt, 130 designs
+  |shift per repeat cycle| max 1.40e-05 deg
+  |shift over the window| max 0.0005 deg, median 0.0002 deg
+        n  max_window_shift
+ratio                      
+14/1   33            0.0005
+15/1   32            0.0005
+29/2   33            0.0005
+43/3   32            0.0005
+  first satellite at the epoch vs target: |dlat| max 0.0912 deg, |dlon| max 0.0467 deg
+  largest offset of a satellite from the common track: 0.00001 deg
+molniya, 110 designs
+  |shift per repeat cycle| max 5.81e-05 deg
+  apogee longitude moves by 0.41 to 2.89 deg over the window (median 1.77)
