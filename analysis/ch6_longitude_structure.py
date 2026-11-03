@@ -18,10 +18,14 @@ for t in TARGETS:
 rng = df.groupby(["family", "design_id", "cell_lat_deg"]).coverage_pct.agg(lambda s: s.max() - s.min())
 print("  coverage range across the 51 points of a row, mean per group (pp):",
       rng.groupby("family").mean().round(2).to_dict(), "| largest", round(rng.max(), 1), rng.idxmax()[:2])
-share = df.groupby(["family", "design_id"]).apply(
-    lambda s: s.groupby("cell_lat_deg").coverage_pct.var(ddof=0).mean() / max(s.coverage_pct.var(ddof=0), 1e-12))
-print("  per design, share of its own coverage variance along longitude (median / max per group, %):")
-print((100 * share.groupby("family").agg(["median", "max"])).round(2).to_string())
+for t in TARGETS:
+    def own_share(s):
+        v = s[t].var(ddof=0)
+        return np.nan if v < 1e-12 else s.groupby("cell_lat_deg")[t].var(ddof=0).mean() / v
+    share = df.groupby(["family", "design_id"]).apply(own_share)
+    print(f"  per design, share of its own {t} variance along longitude (%, designs with a varying label):")
+    print((100 * share.groupby("family").agg(["median", lambda x: x.quantile(0.75), "max"])
+           .set_axis(["median", "upper quartile", "max"], axis=1)).round(2).to_string())
 
 oof = OUTDIR / "oof.npy"
 if path == DATA_CSV and oof.exists():

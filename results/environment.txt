@@ -1,0 +1,10 @@
+numpy 2.4.4
+pandas 3.0.2
+scipy 1.17.1
+sgp4 2.27
+skyfield 1.55
+xgboost 3.2.0
+sklearn 1.8.0
+Python 3.13.18
+cpus 2
+5f71768e61e06161380e3729b41d2bad  training_data2.csv
