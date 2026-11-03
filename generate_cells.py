@@ -398,7 +398,8 @@ def generate(batch=BATCH, out_csv="training_data2.csv", verbose=True):
             raise SystemExit(f"{out_csv} looks like the old design-level file, "
                              f"use a different out_csv.")
         counts = existing.groupby("design_id").size()
-        done = set(counts[counts == n_grid].index.astype(str))
+        ids = {d["design_id"] for d in designs}
+        done = set(counts[counts == n_grid].index.astype(str)) & ids   # only designs of this run
         partial = set(counts[counts != n_grid].index.astype(str))
         if partial:
             if verbose:

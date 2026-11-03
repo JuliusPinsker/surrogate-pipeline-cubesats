@@ -34,7 +34,11 @@ def count_planes(tle):
         gaps = np.diff(np.r_[r, r[0] + 360.0])
         inside = gaps[gaps <= HALF_SPACING[name]].max()
         between = gaps[gaps > HALF_SPACING[name]].min()
-        out[name] = int((gaps > HALF_SPACING[name]).sum())
+        # sizes of the groups between two large gaps (circular); a single satellite between two
+        # planes (spare or drifting) is not a plane of its own
+        cut = np.where(gaps > HALF_SPACING[name])[0]
+        sizes = np.diff(np.r_[cut, cut[0] + len(r)])
+        out[name] = int((sizes >= 2).sum())
         # planes only count as resolved when the gaps between planes are clearly larger
         if between < 2.0 * inside:
             print(f"{name}: planes not resolved (largest gap inside {inside:.1f} deg, "
