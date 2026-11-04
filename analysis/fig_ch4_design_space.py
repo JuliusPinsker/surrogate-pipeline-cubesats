@@ -51,7 +51,9 @@ R.to_csv("analysis/output/rgt_shift.csv", index=False)
 for c in ["two_body", "j2", "j2_kozai", "final"]:
     print(f"{c:9s} |shift per cycle| {R[c].abs().min():.2e} to {R[c].abs().max():.2e} deg")
 
-GREENS = ["#1A1A1A", "#3F5F44", "#779FB5", "#97C139"]      # dark to light, one series each
+# black and greys for the intermediate steps (colours that code nothing else in the thesis), the final
+# construction in the RGT green, since every point is a repeat-ground-track design; markers as a second cue
+GREENS = ["#1A1A1A", "#555555", "#B0B9BF", "#97C139"]
 LABELS = {"two_body": "two-body relation", "j2": "repeat condition with $J_2$",
           "j2_kozai": "with conversion of the mean motion", "final": "after the iteration"}
 MK = {"two_body": "o", "j2": "s", "j2_kozai": "^", "final": "D"}

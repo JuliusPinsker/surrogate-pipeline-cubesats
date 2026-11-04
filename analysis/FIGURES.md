@@ -27,9 +27,12 @@ Chapter 6 figures.
 | | `design_error` | Coverage error of every design against inclination and satellites | `design_level.csv` |
 
 The two Chapter 2 maps need cartopy (`pip install cartopy`) and download the Natural Earth
-coastlines on their first run. They write their PDF into the folder they are run from.
-The ground-track orbits are representative examples of the Molniya and repeat-ground-track
-families, not designs taken from the dataset.
+coastlines on their first run. The ground tracks are those of the first satellite of a repeat-ground-track
+design (ratio 14/1) and of a Molniya design of the dataset, built by `generate_cells.py`.
+
+Font: `plot_style.py` asks for Arial first and falls back to Liberation Sans (same letter widths) where
+Arial is not installed, for example on Linux. The figures in the thesis must be made on a machine with
+Arial (Windows or macOS) so that the PDFs embed Arial; check under File > Properties > Fonts in a PDF reader.
 
 Images in the thesis that are not made by these scripts:
 
