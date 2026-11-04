@@ -40,6 +40,8 @@ plt.rcParams.update({
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5, "axes.axisbelow": True,
     "figure.constrained_layout.use": True, "pdf.fonttype": 42, "legend.frameon": False,
     "savefig.pad_inches": 0.0,
+    # formula text (R^2, subscripts) in the same font as the labels, not in the default DejaVu Sans
+    "mathtext.fontset": "custom", "mathtext.rm": "sans", "mathtext.it": "sans:italic", "mathtext.bf": "sans:bold",
 })
 ARROW = "  →"                               # arrow in the direction of ascent (DIN 461)
 

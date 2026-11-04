@@ -1,11 +1,11 @@
 969,000 rows | 500 designs
 
 --- runtime ---
-surrogate, 1 design, all 3 metrics:  31.4 ms
-surrogate, batch of 100 designs:     1.87 s (18.7 ms per design)
-simulator, walker_0000 (55 satellites): 115.0 s
-simulator, rgt_0000 (20 satellites): 41.1 s
-simulator, molniya_0000 (4 satellites): 8.4 s
-simulator, lfc_0000 (9 satellites): 20.0 s
-simulator, 1 design (median of 4 groups): 30.5 s
-speed-up: ~971x single, ~1,630x batched
+surrogate, 1 design, all 3 metrics:  28.5 ms
+surrogate, batch of 100 designs:     1.97 s (19.7 ms per design)
+simulator, walker_0000 (55 satellites): 114.2 s
+simulator, rgt_0000 (20 satellites): 40.6 s
+simulator, molniya_0000 (4 satellites): 6.5 s
+simulator, lfc_0000 (9 satellites): 17.5 s
+simulator, 1 design (median of 4 groups): 29.0 s
+speed-up: ~1,017x single, ~1,477x batched

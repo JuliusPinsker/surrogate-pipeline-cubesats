@@ -94,13 +94,13 @@ def leave_group_out(df, tun):
 
 def runtime(df, tun):
     print("\n--- runtime ---")
-    ids = df["design_id"].unique()[::5]          # 100 designs across all groups
+    ids = df["design_id"].unique()[::5]          # 100 designs across all groups, used as the batch
     sub = df[df["design_id"].isin(ids)]
-    # inference cost depends on model size, not on how much data it was trained on
+    # the timed models are the final models: settings of the final choice, trained on all 500 designs
     models = {}
     for t in TARGETS:
         feats, depth = config(t, None, tun)
-        models[t] = (make_model(t, depth).fit(sub[feats], sub[t]), feats)
+        models[t] = (make_model(t, depth).fit(df[feats], df[t]), feats)
 
     def predict_all(block):
         for m, feats in models.values():

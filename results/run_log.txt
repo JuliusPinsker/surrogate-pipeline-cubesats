@@ -78,3 +78,10 @@ DONE ch6_further_details 2026-11-03 21:42:01
 === START ch6_further_details 2026-11-03 21:42:12
 === END ch6_further_details rc=0 4s
 DONE ch6_further_details 2026-11-03 21:42:16
+=== START real_anchors 2026-11-04 01:27:01
+=== END real_anchors rc=0 72s
+=== START ch6_benchmark_details 2026-11-04 01:28:13
+=== END ch6_benchmark_details rc=0 1s
+=== START runtime 2026-11-04 01:28:14
+=== END runtime rc=0 286s
+DONE real_anchors ch6_benchmark_details runtime 2026-11-04 01:33:00

@@ -65,10 +65,15 @@ def main():
     X["total_sats"] = real["n_satellites"].values
     X["planes"] = real["constellation"].map(planes).astype(float).values
     X = add_physical_features(X)
+    # add_physical_features fills a missing plane count with one plane (right for the Molniya designs);
+    # for a real constellation whose planes could not be counted the count stays unknown instead
+    unknown = X["planes"].isna()
+    X.loc[unknown, ["n_planes", "sats_per_plane"]] = np.nan
 
     pred = {t: m.predict(X[feats]) for t, (m, feats) in models.items()}
     real["cov_pred"], real["mg_pred"], real["xg_pred"] = (pred[t] for t in TARGETS)
     real["planes_used"] = X["planes"].values
+    real["n_planes_derived"] = X["n_planes"].values
     real.to_csv("results/benchmark_predictions.csv", index=False)
 
     # in range only if altitude, number of satellites and inclination are all inside the training ranges
